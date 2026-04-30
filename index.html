@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CFI - Controle Financeiro Intercâmbio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero" id="home-top">
+      <div class="hero-mobile-topline">
+        <div class="hero-brand">
+          <span class="hero-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M31.4 5.8 21.8 15h5.1l-5.5 7.5h5.1l-7 10h24.7l-7-10h5.1L36.8 15H42z" fill="currentColor"/>
+              <path d="M15.5 49.3h33.1M19.5 57.5h25.1M25 38.4h13.9M24.4 28.1h15.1M26.8 17.8h10.3" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+
+          <div class="hero-brand-copy">
+            <p class="hero-kicker">Controle financeiro pessoal</p>
+            <h1>
+              <span class="hero-title-full">Controle Financeiro Intercâmbio</span>
+              <span class="hero-title-mobile">CFI</span>
+            </h1>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="mobile-form-toggle"
+          id="mobile-form-toggle"
+          aria-controls="mobile-form-sheet"
+          aria-expanded="false"
+        >
+          <span class="mobile-form-toggle-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="hero-shortcuts" aria-label="Atalhos principais">
+        <a class="hero-shortcut" href="#home-top">
+          <span class="hero-shortcut-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 10.5 12 3l9 7.5M6.3 9.3v10.2h11.4V9.3M10 19.5v-5.8h4v5.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="hero-shortcut-label">Home</span>
+        </a>
+
+        <a class="hero-shortcut" href="#mobile-form-sheet">
+          <span class="hero-shortcut-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 12h6l4-5v10l-4-5H4Z" fill="currentColor"/>
+              <circle cx="18" cy="12" r="3.2" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="hero-shortcut-label">Lançamento</span>
+        </a>
+
+        <a class="hero-shortcut" href="#dashboard-summary">
+          <span class="hero-shortcut-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 19.5h16M6.2 17V12M11.5 17V7.5M16.8 17V4.5M5.5 9.8l4-2.9 3.5 1.6 5-4.9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="5.5" cy="9.8" r="1.2" fill="currentColor"/>
+              <circle cx="9.5" cy="6.9" r="1.2" fill="currentColor"/>
+              <circle cx="13" cy="8.5" r="1.2" fill="currentColor"/>
+              <circle cx="18" cy="3.6" r="1.2" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="hero-shortcut-label">Dashboard</span>
+        </a>
+
+        <a class="hero-shortcut" href="#ledger-section">
+          <span class="hero-shortcut-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3 20 7l-8 4-8-4 8-4Zm8 7-8 4-8-4m16 4-8 4-8-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="hero-shortcut-label">Relatório</span>
+        </a>
+
+        <a class="hero-shortcut" href="#mobile-form-sheet">
+          <span class="hero-shortcut-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="hero-shortcut-label">Menu</span>
+        </a>
+      </nav>
+
+      <div class="hero-month">
+        <span class="hero-period-label">Filtros do período</span>
+
+        <div class="hero-period-control">
+          <div class="hero-period-field">
+            <span class="hero-field-label">Ano</span>
+            <div class="hero-year-control">
+              <button type="button" class="hero-year-button" id="prev-year-button" aria-label="Ano anterior">−</button>
+
+              <div class="hero-year-picker" id="hero-year-picker">
+                <button
+                  type="button"
+                  class="hero-year-toggle"
+                  id="hero-year-toggle"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  aria-controls="hero-year-dropdown"
+                >
+                  <span id="hero-year-label">2026</span>
+                  <span class="hero-toggle-caret" aria-hidden="true">▾</span>
+                </button>
+
+                <div class="hero-year-dropdown" id="hero-year-dropdown" hidden></div>
+              </div>
+
+              <button type="button" class="hero-year-button" id="next-year-button" aria-label="Próximo ano">+</button>
+            </div>
+          </div>
+
+          <div class="hero-period-field">
+            <span class="hero-field-label">Mês</span>
+
+            <div class="hero-month-picker" id="hero-month-picker">
+              <button
+                type="button"
+                class="hero-month-toggle"
+                id="hero-month-toggle"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="hero-month-dropdown"
+              >
+                <span id="hero-month-toggle-label">Janeiro</span>
+                <span class="hero-toggle-caret" aria-hidden="true">▾</span>
+              </button>
+
+              <div class="hero-month-dropdown" id="hero-month-dropdown" hidden>
+                <button type="button" class="hero-month-dropdown-button" data-month-button="0">Janeiro</button>
+                <button type="button" class="hero-month-dropdown-button" data-month-button="1">Fevereiro</button>
+                <button type="button" class="hero-month-dropdown-button" data-month-button="2">Março</button>
+                <button type="button" class="hero-month-dropdown-button" data-month-button="3">Abril</button>
+                <button type="button" class="hero-month-dropdown-button" data-month-button="4">Maio</button>
+                <button type="button" class="hero-month-dropdown-button" data-month-button="5">Junho</button>
+                <button type="button" class="hero-month-dropdown-button" data-month-button="6">Julho</button>
+                <button type="button" class="hero-month-dropdown-button" data-month-button="7">Agosto</button>
+                <button type="button" class="hero-month-dropdown-button" data-month-button="8">Setembro</button>
+                <button type="button" class="hero-month-dropdown-button" data-month-button="9">Outubro</button>
+                <button type="button" class="hero-month-dropdown-button" data-month-button="10">Novembro</button>
+                <button type="button" class="hero-month-dropdown-button" data-month-button="11">Dezembro</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-balance-panel">
+            <span class="hero-field-label">Saldo</span>
+            <strong id="balance-total">¥ 0</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="month-filter" id="month-filter" aria-label="Filtro por mês">
+      <button type="button" class="month-filter-button is-active" data-month-button="0">JAN</button>
+      <button type="button" class="month-filter-button" data-month-button="1">FEV</button>
+      <button type="button" class="month-filter-button" data-month-button="2">MAR</button>
+      <button type="button" class="month-filter-button" data-month-button="3">ABR</button>
+      <button type="button" class="month-filter-button" data-month-button="4">MAI</button>
+      <button type="button" class="month-filter-button" data-month-button="5">JUN</button>
+      <button type="button" class="month-filter-button" data-month-button="6">JUL</button>
+      <button type="button" class="month-filter-button" data-month-button="7">AGO</button>
+      <button type="button" class="month-filter-button" data-month-button="8">SET</button>
+      <button type="button" class="month-filter-button" data-month-button="9">OUT</button>
+      <button type="button" class="month-filter-button" data-month-button="10">NOV</button>
+      <button type="button" class="month-filter-button" data-month-button="11">DEZ</button>
+    </nav>
+
+    <section class="summary-grid" id="dashboard-summary" aria-label="Resumo financeiro">
+      <article class="summary-card">
+        <div class="summary-icon income" aria-hidden="true">↗</div>
+        <div class="summary-copy">
+          <span>Entradas</span>
+          <strong id="income-total">¥ 0</strong>
+        </div>
+      </article>
+
+      <article class="summary-card">
+        <div class="summary-icon expense" aria-hidden="true">↘</div>
+        <div class="summary-copy">
+          <span>Saídas</span>
+          <strong id="expense-total">¥ 0</strong>
+        </div>
+      </article>
+
+      <article class="summary-card">
+        <div class="summary-icon" aria-hidden="true">◷</div>
+        <div class="summary-copy">
+          <span>Q° de lançamentos</span>
+          <strong id="month-card-label">0</strong>
+        </div>
+      </article>
+    </section>
+
+    <div class="mobile-form-menu" id="mobile-form-menu" hidden>
+      <button type="button" class="mobile-form-menu-button" id="mobile-open-form-action">
+        Novo lançamento
+      </button>
+    </div>
+
+    <div class="mobile-form-backdrop" id="mobile-form-backdrop" hidden></div>
+
+    <main class="main-layout">
+      <aside class="form-panel" id="mobile-form-sheet">
+        <div class="panel-heading">
+          <p class="section-kicker">Lançamento manual</p>
+          <h2>Novo Lançamento</h2>
+          <button type="button" class="mobile-form-close" id="mobile-form-close" aria-label="Fechar novo lançamento">×</button>
+        </div>
+
+        <form id="entry-form" class="entry-form">
+          <label class="field field-half">
+            <span>Fluxo</span>
+            <select id="flow" name="flow" required>
+              <option value="Entrada">Entrada</option>
+              <option value="Saída" selected>Saída</option>
+            </select>
+          </label>
+
+          <label class="field field-half">
+            <span>Data</span>
+            <input id="date" name="date" type="date" required>
+          </label>
+
+          <label class="field field-full">
+            <span>Histórico</span>
+            <input id="history" name="history" type="text" maxlength="120" placeholder="Ex: Monthly rent Tokyo Share House" required>
+          </label>
+
+          <label class="field field-full">
+            <span>Categoria</span>
+            <select id="category" name="category" required></select>
+          </label>
+
+          <label class="field field-full">
+            <span>Subcategoria</span>
+            <select id="subcategory" name="subcategory" required></select>
+          </label>
+
+          <label class="field field-full">
+            <span>Valor</span>
+            <input id="value" name="value" type="number" min="1" step="1" placeholder="0" required>
+          </label>
+
+          <button class="primary-button" type="submit">Adicionar lançamento</button>
+        </form>
+
+        <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+      </aside>
+
+      <section class="ledger-panel" id="ledger-section">
+        <div class="ledger-top">
+          <div class="panel-heading">
+            <p class="section-kicker">Livro caixa</p>
+            <h2>Lançamentos Registros - <span id="ledger-month-label">Janeiro de 2026</span></h2>
+          </div>
+          <div class="ledger-pill">Saldo acumulado por data</div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>DATA</th>
+                <th>HISTÓRICO</th>
+                <th>CATEGORIA</th>
+                <th>SUBCATEGORIA</th>
+                <th>ENTRADA</th>
+                <th>SAÍDA</th>
+                <th>SALDO</th>
+                <th>AÇÕES</th>
+              </tr>
+            </thead>
+            <tbody id="entries-body">
+              <tr class="empty-row">
+                <td colspan="8">Nenhum lançamento cadastrado.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
